@@ -289,6 +289,30 @@ isolated function testLdapGroupsOfUserWithTrailingBackslashInUsername() returns 
 @test:Config {
     groups: ["ldap"]
 }
+isolated function testLdapGroupsOfUserWithParenthesesInUsername() returns Error? {
+    string usernameAndPassword = ")eve(:eve@123";
+    ListenerLdapUserStoreBasicAuthProvider basicAuthProvider = new(getLdapUserStoreConfig());
+    string credential = usernameAndPassword.toBytes().toBase64();
+    UserDetails result = check basicAuthProvider.authenticate(credential);
+    test:assertEquals(result.username, ")eve(");
+    test:assertEquals(result?.scopes, ["contractor"]);
+}
+
+@test:Config {
+    groups: ["ldap"]
+}
+isolated function testLdapGroupsOfUserWithCommaInUsername() returns Error? {
+    string usernameAndPassword = "a,b:comma@123";
+    ListenerLdapUserStoreBasicAuthProvider basicAuthProvider = new(getLdapUserStoreConfig());
+    string credential = usernameAndPassword.toBytes().toBase64();
+    UserDetails result = check basicAuthProvider.authenticate(credential);
+    test:assertEquals(result.username, "a,b");
+    test:assertEquals(result?.scopes, ["contractor"]);
+}
+
+@test:Config {
+    groups: ["ldap"]
+}
 isolated function testLdapPosixGroupsOfUser() returns Error? {
     string usernameAndPassword = "alice:alice@123";
     ListenerLdapUserStoreBasicAuthProvider basicAuthProvider = new(getLdapPosixGroupUserStoreConfig());
@@ -314,11 +338,11 @@ isolated function testLdapPosixGroupsOfUserWithAsteriskAsUsername() returns Erro
     groups: ["ldap"]
 }
 isolated function testLdapPosixGroupsOfUserWithParenthesesInUsername() returns Error? {
-    string usernameAndPassword = "eve(qa):eve@123";
+    string usernameAndPassword = ")eve(:eve@123";
     ListenerLdapUserStoreBasicAuthProvider basicAuthProvider = new(getLdapPosixGroupUserStoreConfig());
     string credential = usernameAndPassword.toBytes().toBase64();
     UserDetails result = check basicAuthProvider.authenticate(credential);
-    test:assertEquals(result.username, "eve(qa)");
+    test:assertEquals(result.username, ")eve(");
     test:assertEquals(result?.scopes, ["ops"]);
 }
 

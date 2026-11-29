@@ -59,12 +59,12 @@ sn: User
 uid: bob\
 userpassword: bob@123
 
-dn: uid=eve(qa),ou=Users,dc=avix,dc=lk
+dn: uid=)eve(,ou=Users,dc=avix,dc=lk
 changetype: add
 objectClass: inetOrgPerson
 cn: Parentheses User
 sn: User
-uid: eve(qa)
+uid: )eve(
 userpassword: eve@123
 
 dn: uid=a\\*b,ou=Users,dc=avix,dc=lk
@@ -75,12 +75,22 @@ sn: User
 uid: a\*b
 userpassword: astarb@123
 
+dn: uid=a\,b,ou=Users,dc=avix,dc=lk
+changetype: add
+objectClass: inetOrgPerson
+cn: Comma User
+sn: User
+uid: a,b
+userpassword: comma@123
+
 dn: cn=contractor,ou=Groups,dc=avix,dc=lk
 changetype: add
 cn: contractor
 objectClass: groupOfNames
 member: uid=*,ou=Users,dc=avix,dc=lk
 member: uid=bob\\,ou=Users,dc=avix,dc=lk
+member: uid=)eve(,ou=Users,dc=avix,dc=lk
+member: uid=a\,b,ou=Users,dc=avix,dc=lk
 
 dn: cn=staff,ou=Groups,dc=avix,dc=lk
 changetype: add
@@ -95,4 +105,4 @@ cn: ops
 objectClass: posixGroup
 gidNumber: 5002
 memberUid: ldclakmal
-memberUid: eve(qa)
+memberUid: )eve(
