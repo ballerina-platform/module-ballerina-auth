@@ -178,6 +178,8 @@ public class GetGroups {
         // escaping the rdns separately and re-constructing the DN
         StringBuilder escapedDN = new StringBuilder();
         for (int i = ldn.size() - 1; i > -1; i--) {
+            // LdapName returns each RDN in one standard DN escaping, where '*' is never escaped ("\*" and "\2A"
+            // become "*"), so every character can be escaped for the filter as it is.
             escapedDN.append(LdapUtils.escapeFilterValue(ldn.get(i)));
             if (i != 0) {
                 escapedDN.append(",");
