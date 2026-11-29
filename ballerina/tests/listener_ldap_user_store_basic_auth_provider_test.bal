@@ -321,3 +321,29 @@ isolated function testLdapPosixGroupsOfUserWithParenthesesInUsername() returns E
     test:assertEquals(result.username, "eve(qa)");
     test:assertEquals(result?.scopes, ["ops"]);
 }
+
+@test:Config {
+    groups: ["ldap"]
+}
+isolated function testLdapAuthenticationWithBackslashAndAsteriskInUsername() returns Error? {
+    string usernameAndPassword = "a\\*b:astarb@123";
+    ListenerLdapUserStoreBasicAuthProvider basicAuthProvider = new(getLdapUserStoreConfig());
+    string credential = usernameAndPassword.toBytes().toBase64();
+    UserDetails result = check basicAuthProvider.authenticate(credential);
+    test:assertEquals(result.username, "a\\*b");
+}
+
+@test:Config {
+    groups: ["ldap"]
+}
+isolated function testLdapAuthenticationOfEscapedAsteriskDoesNotMatchAsteriskUser() {
+    string usernameAndPassword = "\\*:star@123";
+    ListenerLdapUserStoreBasicAuthProvider basicAuthProvider = new(getLdapUserStoreConfig());
+    string credential = usernameAndPassword.toBytes().toBase64();
+    UserDetails|Error result = basicAuthProvider.authenticate(credential);
+    if result is Error {
+        test:assertEquals(result.message(), "Failed to authenticate username '\\*' with LDAP user store.");
+    } else {
+        test:assertFail("Expected error not found.");
+    }
+}

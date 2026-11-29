@@ -60,7 +60,7 @@ public class LdapUtils {
     public static String getNameInSpaceForUsernameFromLDAP(String username, CommonLdapConfiguration ldapConfiguration,
                                                            DirContext dirContext) throws NamingException {
         String userSearchFilter = ldapConfiguration.getUsernameSearchFilter();
-        userSearchFilter = userSearchFilter.replace("?", LdapUtils.escapeSpecialCharactersForFilter(username));
+        userSearchFilter = userSearchFilter.replace("?", LdapUtils.escapeFilterValue(username));
         String searchBase = ldapConfiguration.getUserSearchBase();
         return LdapUtils.getNameInSpaceForUsername(username, searchBase, userSearchFilter, dirContext);
     }
@@ -137,16 +137,6 @@ public class LdapUtils {
         if (namingEnumeration != null) {
             namingEnumeration.close();
         }
-    }
-
-    /**
-     * Escaping ldap search filter special characters in a string.
-     *
-     * @param dnPartial String to replace special characters of
-     * @return String by replacing the special characters
-     */
-    private static String escapeSpecialCharactersForFilter(String dnPartial) {
-        return escapeFilterValue(dnPartial.replace("\\*", "*"));
     }
 
     /**

@@ -67,6 +67,14 @@ sn: User
 uid: eve(qa)
 userpassword: eve@123
 
+dn: uid=a\\*b,ou=Users,dc=avix,dc=lk
+changetype: add
+objectClass: inetOrgPerson
+cn: Escaped Asterisk User
+sn: User
+uid: a\*b
+userpassword: astarb@123
+
 dn: cn=contractor,ou=Groups,dc=avix,dc=lk
 changetype: add
 cn: contractor
