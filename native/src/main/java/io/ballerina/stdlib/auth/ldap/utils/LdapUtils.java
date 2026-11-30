@@ -60,7 +60,7 @@ public class LdapUtils {
     public static String getNameInSpaceForUsernameFromLDAP(String username, CommonLdapConfiguration ldapConfiguration,
                                                            DirContext dirContext) throws NamingException {
         String userSearchFilter = ldapConfiguration.getUsernameSearchFilter();
-        userSearchFilter = userSearchFilter.replace("?", LdapUtils.escapeSpecialCharactersForFilter(username));
+        userSearchFilter = userSearchFilter.replace("?", LdapUtils.escapeFilterValue(username));
         String searchBase = ldapConfiguration.getUserSearchBase();
         return LdapUtils.getNameInSpaceForUsername(username, searchBase, userSearchFilter, dirContext);
     }
@@ -140,16 +140,15 @@ public class LdapUtils {
     }
 
     /**
-     * Escaping ldap search filter special characters in a string.
+     * Escapes a value so that an LDAP search filter matches it literally, as defined in RFC 4515.
      *
-     * @param dnPartial String to replace special characters of
-     * @return String by replacing the special characters
+     * @param value value to be used in a search filter
+     * @return value with the special characters of a search filter escaped
      */
-    private static String escapeSpecialCharactersForFilter(String dnPartial) {
-        dnPartial = dnPartial.replace("\\*", "*");
+    public static String escapeFilterValue(String value) {
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < dnPartial.length(); i++) {
-            char currentChar = dnPartial.charAt(i);
+        for (int i = 0; i < value.length(); i++) {
+            char currentChar = value.charAt(i);
             switch (currentChar) {
                 case '\\':
                     sb.append("\\5c");
